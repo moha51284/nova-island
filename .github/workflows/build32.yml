@@ -9,6 +9,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: i686-pc-windows-msvc
+      - name: Patch 32-bit icons
+        working-directory: nova-next
+        run: (Get-Content crates/nova-sys/src/icons.rs) -replace 'info\.hIcon\.', '({ info.hIcon }).' | Set-Content crates/nova-sys/src/icons.rs
       - name: Build EXE
         working-directory: nova-next
         run: cargo build --release --target i686-pc-windows-msvc -p nova-app
