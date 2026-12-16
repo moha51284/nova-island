@@ -6,16 +6,13 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: egor-tensin/setup-mingw@v2
-        with:
-          platform: x86
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: i686-pc-windows-gnu
+          targets: i686-pc-windows-msvc
       - name: Build EXE
         working-directory: nova-next
-        run: cargo build --release --target i686-pc-windows-gnu -p nova-app
+        run: cargo build --release --target i686-pc-windows-msvc -p nova-app
       - uses: actions/upload-artifact@v4
         with:
           name: nova-island-32bit
-          path: nova-next/target/i686-pc-windows-gnu/release/nova-island.exe
+          path: nova-next/target/i686-pc-windows-msvc/release/nova-island.exe
